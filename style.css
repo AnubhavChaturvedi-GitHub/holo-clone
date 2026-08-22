@@ -1,0 +1,54 @@
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+[hidden] { display: none !important; }
+
+html, body { height: 100%; background: #05070c; overflow: hidden; }
+
+body {
+  font-family: "SF Pro", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #e8edf4;
+  user-select: none;
+}
+
+.app { position: fixed; inset: 0; background: #000; }
+
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+#scene.dragging { cursor: grabbing; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: absolute; top: 20px; left: 24px; right: 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  pointer-events: none; z-index: 20;
+}
+.topbar > * { pointer-events: auto; }
+
+.round-btn {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(30, 32, 36, 0.72);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #cfd6de; font-size: 16px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; backdrop-filter: blur(12px);
+  transition: background .15s ease, color .15s ease;
+}
+.round-btn:hover { background: rgba(48, 51, 56, 0.85); color: #fff; }
+
+/* ---------- Hints ---------- */
+.hints {
+  position: absolute; inset: 0; z-index: 30;
+  display: flex; align-items: flex-start; justify-content: flex-start;
+  background: rgba(0,0,0,0.35); backdrop-filter: blur(2px);
+}
+.hints-card {
+  margin: 84px 0 0 24px; padding: 18px 22px; border-radius: 16px;
+  background: rgba(24, 26, 30, 0.92); border: 1px solid rgba(255,255,255,0.09);
+  display: flex; flex-direction: column; gap: 10px; font-size: 14px;
+}
+.hint-row { display: flex; gap: 8px; color: #b9c1ca; }
+.hint-row b { color: #fff; font-weight: 600; min-width: 110px; }
+
+.flash {
+  position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 50;
+  transition: opacity .35s ease;
+}
