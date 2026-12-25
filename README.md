@@ -46,6 +46,7 @@ The height lines are the part worth reading: `drawTopo` walks over a grid of 44 
 
 - **The look is not original.** This is a study that rebuilds a demo called Forge. The code is written new.
 - The labels and codes are decoration. Nothing is measured.
+- **On a slow computer it flickers.** Below about 45 pictures a second, every second one is wiped. The cause is line 701 of `app.js`: when the reveal is finished, it takes one step back and forth again.
 - There is no licence file yet. If you want to use the code, please ask in an issue.
 
 ---
